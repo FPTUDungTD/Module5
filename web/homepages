@@ -1,0 +1,369 @@
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nordic Home - Nội thất và trang trí</title>
+
+    <link rel="stylesheet"
+          href="${pageContext.request.contextPath}/css/home.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- PROMOTION BAR -->
+<div class="promotion-bar">
+    Miễn phí vận chuyển cho đơn hàng đủ điều kiện
+    <a href="${pageContext.request.contextPath}/home">Khám phá ngay</a>
+</div>
+
+<!-- HEADER -->
+<header class="main-header">
+
+    <div class="header-top">
+
+        <a href="${pageContext.request.contextPath}/home"
+           class="logo">
+            NORDIC<span>HOME</span>
+            <small>LIVE YOUR STYLE</small>
+        </a>
+
+        <form class="search-box"
+              action="${pageContext.request.contextPath}/search"
+              method="get">
+            <input type="text"
+                   name="keyword"
+                   placeholder="Bạn đang tìm kiếm sản phẩm nào?">
+            <button type="submit">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+        </form>
+
+        <div class="header-actions">
+            <a href="${pageContext.request.contextPath}/login">
+                <i class="fa-regular fa-user"></i>
+                <span>Tài khoản</span>
+            </a>
+
+            <a href="${pageContext.request.contextPath}/cart">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span>Giỏ hàng</span>
+            </a>
+        </div>
+
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav class="main-nav">
+        <a href="${pageContext.request.contextPath}/home">TRANG CHỦ</a>
+        <a href="${pageContext.request.contextPath}/products">TẤT CẢ SẢN PHẨM</a>
+        <a href="${pageContext.request.contextPath}/products?category=1">PHÒNG KHÁCH</a>
+        <a href="${pageContext.request.contextPath}/products?category=2">PHÒNG NGỦ</a>
+        <a href="${pageContext.request.contextPath}/products?category=3">PHÒNG ĂN</a>
+        <a href="${pageContext.request.contextPath}/products?category=4">PHÒNG LÀM VIỆC</a>
+        <a href="${pageContext.request.contextPath}/products?category=5">ĐỒ TRANG TRÍ</a>
+        <a href="${pageContext.request.contextPath}/products?sale=true"
+           class="sale-link">KHUYẾN MÃI</a>
+    </nav>
+
+</header>
+
+<!-- HERO BANNER -->
+<section class="hero">
+
+    <div class="hero-content">
+        <p class="hero-subtitle">SCANDINAVIAN LIVING</p>
+
+        <h1>Biến ngôi nhà<br>thành tổ ấm</h1>
+
+        <p>
+            Khám phá bộ sưu tập nội thất hiện đại,
+            tinh tế và tiện nghi cho mọi không gian sống.
+        </p>
+
+        <a href="${pageContext.request.contextPath}/products"
+           class="hero-button">
+            KHÁM PHÁ NGAY
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+    </div>
+
+</section>
+
+<!-- QUICK LINKS -->
+<section class="quick-links">
+
+    <a href="${pageContext.request.contextPath}/products?sale=true"
+       class="quick-card">
+        <i class="fa-solid fa-tags"></i>
+        <div>
+            <h3>Ưu đãi hấp dẫn</h3>
+            <p>Khám phá sản phẩm giá tốt</p>
+        </div>
+    </a>
+
+    <a href="${pageContext.request.contextPath}/products?sort=newest"
+       class="quick-card">
+        <i class="fa-solid fa-couch"></i>
+        <div>
+            <h3>Hàng mới</h3>
+            <p>Những sản phẩm mới nhất</p>
+        </div>
+    </a>
+
+    <a href="${pageContext.request.contextPath}/products"
+       class="quick-card">
+        <i class="fa-solid fa-store"></i>
+        <div>
+            <h3>Bộ sưu tập</h3>
+            <p>Tìm cảm hứng cho ngôi nhà</p>
+        </div>
+    </a>
+
+</section>
+
+<main class="container">
+
+    <!-- FEATURED PRODUCTS -->
+    <section class="product-section" id="featured">
+
+        <div class="section-heading">
+            <div>
+                <p class="section-subtitle">OUR SELECTION</p>
+                <h2>Sản phẩm nổi bật</h2>
+            </div>
+
+            <a href="${pageContext.request.contextPath}/products">
+                Xem tất cả <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="product-grid">
+
+            <c:forEach var="p" items="${featuredProducts}">
+                <div class="product-card">
+
+                    <div class="product-image">
+                        <img src="${p.imageUrl}"
+                             alt="${p.productName}"
+                             loading="lazy">
+
+                        <span class="product-label">NỔI BẬT</span>
+                    </div>
+
+                    <div class="product-info">
+                        <h3><c:out value="${p.productName}"/></h3>
+
+                        <p class="product-description">
+                            <c:out value="${p.description}"/>
+                        </p>
+
+                        <div class="product-bottom">
+                            <span class="product-price">
+                                <fmt:formatNumber value="${p.price}"
+                                                  type="number"
+                                                  groupingUsed="true"/> ₫
+                            </span>
+
+                            <a href="${pageContext.request.contextPath}/product-detail?id=${p.productId}"
+                               class="view-product">
+                                Xem chi tiết
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </c:forEach>
+
+            <c:if test="${empty featuredProducts}">
+                <p class="empty-message">
+                    Hiện chưa có sản phẩm nổi bật.
+                </p>
+            </c:if>
+
+        </div>
+    </section>
+
+    <!-- NEWEST PRODUCTS -->
+    <section class="product-section" id="newest">
+
+        <div class="section-heading">
+            <div>
+                <p class="section-subtitle">JUST ARRIVED</p>
+                <h2>Sản phẩm mới nhất</h2>
+            </div>
+
+            <a href="${pageContext.request.contextPath}/products?sort=newest">
+                Xem tất cả <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="product-grid">
+
+            <c:forEach var="p" items="${newestProducts}">
+                <div class="product-card">
+
+                    <div class="product-image">
+                        <img src="${p.imageUrl}"
+                             alt="${p.productName}"
+                             loading="lazy">
+                        <span class="product-label new-label">HÀNG MỚI</span>
+                    </div>
+
+                    <div class="product-info">
+                        <h3><c:out value="${p.productName}"/></h3>
+
+                        <p class="product-description">
+                            <c:out value="${p.description}"/>
+                        </p>
+
+                        <div class="product-bottom">
+                            <span class="product-price">
+                                <fmt:formatNumber value="${p.price}"
+                                                  type="number"
+                                                  groupingUsed="true"/> ₫
+                            </span>
+
+                            <a href="${pageContext.request.contextPath}/product-detail?id=${p.productId}"
+                               class="view-product">
+                                Xem chi tiết
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </c:forEach>
+
+            <c:if test="${empty newestProducts}">
+                <p class="empty-message">
+                    Hiện chưa có sản phẩm mới.
+                </p>
+            </c:if>
+
+        </div>
+    </section>
+
+    <!-- BEST SELLING -->
+    <section class="product-section" id="best-selling">
+
+        <div class="section-heading">
+            <div>
+                <p class="section-subtitle">CUSTOMER FAVORITES</p>
+                <h2>Sản phẩm bán chạy</h2>
+            </div>
+
+            <a href="${pageContext.request.contextPath}/products?sort=best-selling">
+                Xem tất cả <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="product-grid">
+
+            <c:forEach var="p" items="${bestSellingProducts}">
+                <div class="product-card">
+
+                    <div class="product-image">
+                        <img src="${p.imageUrl}"
+                             alt="${p.productName}"
+                             loading="lazy">
+                        <span class="product-label">BÁN CHẠY</span>
+                    </div>
+
+                    <div class="product-info">
+                        <h3><c:out value="${p.productName}"/></h3>
+
+                        <p class="product-description">
+                            <c:out value="${p.description}"/>
+                        </p>
+
+                        <div class="product-bottom">
+                            <span class="product-price">
+                                <fmt:formatNumber value="${p.price}"
+                                                  type="number"
+                                                  groupingUsed="true"/> ₫
+                            </span>
+
+                            <a href="${pageContext.request.contextPath}/product-detail?id=${p.productId}"
+                               class="view-product">
+                                Xem chi tiết
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </c:forEach>
+
+            <c:if test="${empty bestSellingProducts}">
+                <p class="empty-message">
+                    Chưa có dữ liệu sản phẩm bán chạy.
+                </p>
+            </c:if>
+
+        </div>
+    </section>
+
+</main>
+
+<!-- CATEGORY BANNER -->
+<section class="category-banner">
+    <div>
+        <p>FIND YOUR STYLE</p>
+        <h2>Không gian sống<br>mang dấu ấn riêng</h2>
+        <a href="${pageContext.request.contextPath}/products">
+            KHÁM PHÁ BỘ SƯU TẬP
+        </a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-grid">
+
+        <div>
+            <h2 class="footer-logo">NORDIC<span>HOME</span></h2>
+            <p>
+                Mang phong cách nội thất Scandinavian
+                đến không gian sống của bạn.
+            </p>
+        </div>
+
+        <div>
+            <h3>Hỗ trợ khách hàng</h3>
+            <a href="#">Hướng dẫn mua hàng</a>
+            <a href="#">Chính sách giao hàng</a>
+            <a href="#">Chính sách đổi trả</a>
+            <a href="#">Chính sách bảo mật</a>
+        </div>
+
+        <div>
+            <h3>Danh mục sản phẩm</h3>
+            <a href="${pageContext.request.contextPath}/products">Tất cả sản phẩm</a>
+            <a href="${pageContext.request.contextPath}/products?category=1">Phòng khách</a>
+            <a href="${pageContext.request.contextPath}/products?category=2">Phòng ngủ</a>
+            <a href="${pageContext.request.contextPath}/products?category=3">Phòng ăn</a>
+        </div>
+
+        <div>
+            <h3>Liên hệ</h3>
+            <p><i class="fa-solid fa-phone"></i> 0123 456 789</p>
+            <p><i class="fa-solid fa-envelope"></i> support@nordichome.vn</p>
+            <p><i class="fa-solid fa-location-dot"></i> Việt Nam</p>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 Nordic Home. All rights reserved.
+    </div>
+
+</footer>
+
+</body>
+</html>
